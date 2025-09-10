@@ -7,8 +7,8 @@ const hostOnRenderCom = () => {
     const app = express();
     const port = process.env.PORT || 3000;
 
-    app.get("/", (request, response) => {
-        response.send(`Hello, user! Your IP is: ${request.ip ?? "<unknown>"}`);
+    app.get("/", (_, response) => {
+        response.send("Hello, user! I've been awakened!");
     });
 
     app.listen(port, () => {
@@ -23,9 +23,13 @@ const hostOnRenderCom = () => {
         };
 
         setInterval(() => {
-            const error = https.get(baseUrl).errored;
+            try {
+                const errored = https.get(baseUrl).errored;
 
-            if (error) logger.debug(error);
+                if (errored) logger.debug(errored);
+            } catch (error) {
+                logger.debug(error);
+            }
         }, 5000 + getRandomInt(500, 1000));
     }
 };
