@@ -38,5 +38,5 @@
     "prisma": {
         "schema": "src/data/schema.prisma"
     },
-    "packageManager": "yarn@4.6.0"
+    "packageManager": "yarn@4.19.0"
 }
