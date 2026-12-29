@@ -2,14 +2,27 @@ import { createRepository } from "./create-repository";
 
 const games = createRepository(database => {
     const addWinner = async (guildId: string, hostId: number, winnerId: number, time: Date) => {
-        const season = await database.seasons.findFirst({ where: { guildId, isActive: true }, select: { id: true } });
+        const season = await database.seasons.findFirst({
+            where: { guildId, isActive: true },
+            select: { id: true }
+        });
 
-        return await database.games.create({
+        const activeSeason =
+            season ??
+            (await database.seasons.create({
+                data: {
+                    guildId,
+                    isActive: true
+                },
+                select: { id: true }
+            }));
+
+        return database.games.create({
             data: {
                 guildId,
                 hostParticipantId: hostId,
                 winnerParticipantId: winnerId,
-                seasonId: season?.id ?? 0,
+                seasonId: activeSeason.id,
                 timestamp: time
             }
         });
